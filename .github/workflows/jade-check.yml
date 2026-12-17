@@ -1,0 +1,22 @@
+name: JadeCheck
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  jade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: hyperlativeai/jade-check@7fa28b1fb4efe9f14bd4a8d1b2c2861dcffa4fa4 # v1
+        with:
+          jade-key: ${{ secrets.JADE_KEY }}
+          fail-on: medium
+          changed-only: "false"
